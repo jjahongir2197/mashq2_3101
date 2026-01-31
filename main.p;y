@@ -1,0 +1,43 @@
+class Task:
+    def __init__(self, title, deadline):
+        self.title = title
+        self.deadline = deadline
+        self.done = False
+
+    def complete(self):
+        self.done = True
+
+    def info(self):
+        status = "Bajarildi" if self.done else "Kutilmoqda"
+        return f"{self.title} | {self.deadline} | {status}"
+
+
+class TaskManager:
+    def __init__(self):
+        self.tasks = []
+
+    def add_task(self, task):
+        self.tasks.append(task)
+
+    def show_tasks(self):
+        for i, t in enumerate(self.tasks):
+            print(i, t.info())
+
+    def finish_task(self, index):
+        self.tasks[index].complete()
+
+
+tm = TaskManager()
+
+while True:
+    print("\n1.Vazifa 2.Bajarildi 3.Ro‘yxat 0.Exit")
+    c = input(">>> ")
+
+    if c == "1":
+        tm.add_task(Task(input("Vazifa: "), input("Deadline: ")))
+    elif c == "2":
+        tm.finish_task(int(input("Index: ")))
+    elif c == "3":
+        tm.show_tasks()
+    elif c == "0":
+        break
